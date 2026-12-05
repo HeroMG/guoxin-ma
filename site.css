@@ -106,10 +106,6 @@ h1 { margin: 18px 0 26px; font: 500 clamp(3rem, 7.4vw, 4.9rem)/1.02 var(--serif)
 .prose { max-width: 830px; font-size: 1.0625rem; line-height: 1.72; }
 .prose p + p { margin-top: 1.05em; }
 .prose a { border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
-.focus-list { margin-top: .7em; }
-.focus-list li { position: relative; margin-top: .35em; padding-left: 1.05em; }
-.focus-list li::before { content: ''; position: absolute; left: 0; top: .66em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-.focus-list + p { margin-top: 1.05em; }
 .hello { color: var(--accent); font-weight: 650; }
 .nowrap { white-space: nowrap; }
 
@@ -203,9 +199,9 @@ h1 { margin: 18px 0 26px; font: 500 clamp(3rem, 7.4vw, 4.9rem)/1.02 var(--serif)
 .plain { font-size: .98rem; }
 .honors li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .97rem; line-height: 1.5; }
 .honors li:last-child { border-bottom: 0; }
-.skills-list li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .95rem; line-height: 1.55; color: var(--muted); }
-.skills-list li:last-child { border-bottom: 0; }
-.skills-list li strong { color: var(--ink); }
+.edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.edu-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); align-items: start; }
+.edu-card:last-of-type { border-bottom: 1px solid var(--line); }
 
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line); background: var(--foot-bg); color: var(--muted); font-size: .9rem; }
@@ -245,7 +241,7 @@ dialog::backdrop { background: rgba(16, 24, 33, .66); }
   .hero-side { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; }
   .hero-contacts { margin: 0; }
   h1 { margin-bottom: 4px; }
-  .two-col, .pub-row { grid-template-columns: 1fr; }
+  .two-col, .edu-grid, .pub-row { grid-template-columns: 1fr; }
   .pub-figure { max-width: 520px; }
   .nav { overflow-x: auto; }
   .nav-full { display: none; }
