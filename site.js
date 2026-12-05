@@ -1,4 +1,4 @@
-// Ruishan Guo — personal homepage interactions
+// Guoxin Ma — personal homepage interactions
 (() => {
   // ---- theme toggle ----
   const root = document.documentElement;
@@ -29,7 +29,15 @@
     tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.filter === mode)));
   };
   tabs.forEach((tab) => tab.addEventListener('click', () => applyFilter(tab.dataset.filter)));
-  if (tabs.length) applyFilter('all');
+  if (tabs.length) {
+    applyFilter('all');
+    document.querySelectorAll('.research-links a[href^="#paper-"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target && target.hidden) applyFilter('all');
+      });
+    });
+  }
 
   // ---- dialogs: WeChat QR and figure lightbox ----
   const closeOnBackdrop = (dialog) => {

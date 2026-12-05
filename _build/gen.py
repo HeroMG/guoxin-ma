@@ -1,80 +1,186 @@
 import sys, html
+
 out = sys.argv[1]
-ME = '<strong class="me">Ruishan Guo</strong>'
-def authors(s): return s.replace('ME', ME)
-def kws(lst): return ''.join(f'<li>{html.escape(k)}</li>' for k in lst)
-def kwhl(lst): return ''.join(f'<li class="kw-hl">{html.escape(k)}</li>' for k in lst)
+ME = '<strong class="me">Guoxin Ma</strong>'
+
+
+def authors(s):
+    return s.replace('ME', ME)
+
+
+def kws(lst):
+    return ''.join(f'<li>{html.escape(k)}</li>' for k in lst)
+
+
+def kwhl(lst):
+    return ''.join(f'<li class="kw-hl">{html.escape(k)}</li>' for k in lst)
+
+
 EXT = ' target="_blank" rel="noopener noreferrer"'
-def links(lst): return ''.join('<a href="%s"%s>%s</a>' % (u, '' if (u.startswith('#') or u.startswith('projects/')) else EXT, t) for t,u in lst)
+
+
+def links(lst):
+    return ''.join(
+        '<a href="%s"%s>%s</a>'
+        % (u, '' if (u.startswith('#') or u.startswith('projects/')) else EXT, t)
+        for t, u in lst
+    )
+
 
 PUBS = [
- ("Video Generation", "controllable and agentic generation", [
-  dict(id="core", first=True, venue="CVPR 2027 submission", fig="core.png", figalt="CoRe framework: token realization gap, Structured Realization Guidance and Internalized Self-Recovery",
-       title="Mind the Realization Gap: Why Video Diffusion Transformers Under-realize Their Text Conditions", url="https://openreview.net/forum?id=5AO3CeXj01",
-       hl=[], au="ME, Binxin Yang, Liyuan Cui, Zhengyao Lv, Shibei Meng, Xihua Wang, Zunhai Su, Chen Li, Jing Lyu, Xinlei Chen, Jiaya Jia",
-       kw=["Controllable Video Generation","Prompt Adherence","Foundation-Model Post-Training","Data-Free Self-Distillation"], kw_hl=[],
-       sm="Video diffusion transformers leave requested actions, state changes and uncommon details unrealized even when their text conditions allow it. CoRe recovers them from the generator's own signals — training-free structured guidance plus LoRA self-distillation without paired videos — lifting T2V-CompBench by 2.7–6.3 points across LTX-2.3, HunyuanVideo and MiniMax-H3.",
-       ln=[("Paper","https://openreview.net/forum?id=5AO3CeXj01"),("Project page","projects/core/index.html"),("Demo","projects/core/index.html#demo")]),
-  dict(id="skillevo", first=False, venue="CVPR 2027 submission", fig="skillevo.png", figalt="SkillEvo-Gen framework",
-       title="Code Right, Follow Tight: Faithful from Plan to Pixel in Agentic Video Generation", url="https://openreview.net/forum?id=TkdBbnggCQ",
-       hl=[], au="Shibei Meng, Binxin Yang, Zhengyao Lv, Liyuan Cui, Yuan Liu, ME, Xihua Wang, Chen Li, Jing Lyu, Qiang Xu",
-       kw=["Agentic Video Generation","Code-to-Video","Self-Evolving Skills","Physical Plausibility"], kw_hl=[],
-       sm="An agent plans a scene as executable code, repairs it before generation, distills the fixes into reusable skills and steers the generator with the code-rendered proxy video. Plan2Pixel-Bench: semantic alignment 41.80 → 49.81, naturalness 56.73 → 65.18; PhyGenBench 0.67 → 0.82.",
-       ln=[("Paper","https://openreview.net/forum?id=TkdBbnggCQ")]),
- ]),
- ("LLM Acceleration &amp; Context Compression", "long-context compression, KV-cache efficiency", [
-  dict(id="whenless", first=True, venue="NeurIPS 2026 (Score: 5/5/4)", fig="whenless.png", figalt="The LLM scaling paradox in context compression",
-       title="When Less is More: The LLM Scaling Paradox in Context Compression", url="https://rshnnn.github.io/When-Less-Is-More/",
-       hl=["Cited by Purdue &amp; MIT"], au="ME*, Yibing Liu*, Guoxin Ma, Yan Wang, Yueyang Zhang, Long Xia, Kecheng Chen, Zhiyuan Sun, Daiting Shi",
-       kw=["Long-Context LLM","Context Compression","Scaling Laws","Benchmark"], kw_hl=[],
-       sm="Across 27 compressor setups (0.6B–90B), larger compressors give more fluent but less faithful memory: QA accuracy on knowledge overwriting and semantic drift drops by up to 34.2%, and 3–4B compressors are often the most faithful. Releases CoFiBench (22,894 QA pairs).",
-       ln=[("Paper","https://rshnnn.github.io/When-Less-Is-More/"),("Code","https://github.com/Rshnnn/When-Less-Is-More"),("Dataset","https://huggingface.co/datasets/Rshnn/CoFiBench")]),
-  dict(id="ccor", first=False, venue="ICLR 2027 submission", fig="ccor.png", figalt="CCoR framework",
-       title="CCoR: Reasoning-Aware Context Compression via Submodular Information Gain", url="https://openreview.net/forum?id=1yd42Deiyw",
-       hl=[], au="Chengzhengxu Li, Guoxin Ma, ME, Xingyilang Yin, Xian Guo, Ming Xia",
-       kw=["Reasoning-Aware Compression","RAG / Long Context","RL Post-Training (GRPO)","Latent Memory"],
-       sm="Query-centric compressors drop evidence that multi-step reasoning needs. CCoR selects chunks by submodular information gain, keeps key chunks as distinct representations and condenses the rest into latent summaries; at 8× compression on LLaMA-3.1-8B, +9.23% average F1 on NaturalQA, 2WikiMQA and HotpotQA.",
-       ln=[("Paper","https://openreview.net/forum?id=1yd42Deiyw")]),
-  dict(id="quantstream3d", first=False, venue="CVPR 2027 submission", fig="quantstream3d.png", figalt="QuantStream3D overview",
-       title="QuantStream3D: Geometry-Aligned Low-Bit KV Cache Quantization for Streaming Visual Geometry Transformers", url="https://openreview.net/forum?id=cdq4x26miM",
-       hl=[], au="Zunhai Su, Keyu Fan, ME, Zhongzhu Zhou, Jingzehua Xu, Bohan Sun, Hansen Feng, Ruihan Hu, Yik-Chung Wu, Ngai Wong",
-       kw=["Inference Acceleration","KV-Cache Quantization","Streaming Inference","3D Spatial Intelligence"],
-       sm="Geometry-guided mixed-precision KV-cache quantization protects cross-view evidence, with quantization-aware distillation adapting the model to it. StreamVGGT: 5.05× smaller cache, 23.1% lower latency and 1.67× peak throughput, with 2-bit caches near-lossless on five benchmarks.",
-       ln=[("Paper","https://openreview.net/forum?id=cdq4x26miM")]),
- ]),
- ("Multimodal &amp; Embodied AI", "multimodal learning, efficient perception", [
-  dict(id="x2fusion", first=True, venue="CVPR 2026 Highlight", fig="x2fusion.png", figalt="x²-Fusion framework",
-       title="<i>x</i><sup>2</sup>-Fusion: Cross-Modality and Cross-Dimension Flow Estimation in Event Edge Space", url="https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_x2-Fusion_Cross-Modality_and_Cross-Dimension_Flow_Estimation_in_Event_Edge_Space_CVPR_2026_paper.pdf",
-       hl=[], au="ME, Ciyu Ruan, Haoyang Wang, Zihang Gong, Jingao Xu, Xinlei Chen",
-       kw=["Multimodal Alignment","Unified Representation","2D/3D Motion Estimation","Embodied Perception"],
-       sm="Unifies image, LiDAR and event features in an event-derived Edge Space, with reliability-aware fusion and contrastive learning coupling 2D optical flow and 3D scene flow. State of the art on EKubric and DSEC; under-exposed EKubric 2D error 3.66 → 1.14.",
-       ln=[("Paper","https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_x2-Fusion_Cross-Modality_and_Cross-Dimension_Flow_Estimation_in_Event_Edge_Space_CVPR_2026_paper.pdf")]),
-  dict(id="premamba", first=True, venue="ICCV 2025", fig="premamba.png", figalt="PRE-Mamba framework",
-       title="PRE-Mamba: A 4D State Space Model for Ultra-High-Frequent Event Camera Deraining", url="https://arxiv.org/abs/2505.05307",
-       hl=[], au="Ciyu Ruan*, ME*, Zihang Gong, Jingao Xu, Wenhan Yang, Xinlei Chen",
-       kw=["Efficient Architecture (SSM)","4D Spatiotemporal Modeling","Linear Complexity","Event Camera"],
-       sm="Models raw events as a 4D event cloud with spatio-temporal decoupling and fusion, and a multi-scale state space model of linear complexity. With 0.26M parameters: 0.95 SR and 0.91 NR on EventRain-27K at 0.4 s per million events, and generalization to snow.",
-       ln=[("Paper","https://arxiv.org/abs/2505.05307"),("Code","https://github.com/softword-tt/PRE-Mamba"),("Demo","https://www.youtube.com/watch?v=gwno_lHGzQU&list=LL&index=2")]),
-  dict(id="retina", first=True, venue="Sci. Robotics, to be submitted", fig="retina.webp", figalt="Retina Camera: cone and rod cells on silicon",
-       title="Retina Camera: Cone and Rod Cells on Silicon for Efficient Robotic Vision", url="https://haoyangwang00.github.io/R-V-website/",
-       hl=["Impact Factor 25.5"], au="Haoyang Wang*, ME*, Pengtao Ma, Jingao Xu, Xinlei Chen",
-       kw=["Embodied AI","Robotic Vision","Efficient Sensing","Bio-Inspired Sensor"],
-       sm="Retina-inspired sensing: dense event pixels keep motion awareness, sparse non-uniform intensity pixels capture high-value appearance, and motion-guided semantic propagation recovers the rest — strong perception at far lower sensing power. Manuscript in preparation for Science Robotics.",
-       ln=[("Project page","https://haoyangwang00.github.io/R-V-website/")]),
-  dict(id="csur", first=False, venue="ACM Computing Surveys 2026", fig="csur.webp", figalt="Overview of event-based mobile embodied perception",
-       title="Event Camera Meets Mobile Embodied Perception: Abstraction, Algorithm, Acceleration, Application", url="https://dl.acm.org/doi/pdf/10.1145/3786332",
-       hl=[], au="Haoyang Wang, ME, Pengtao Ma, Ciyu Ruan, Xinyu Luo, Wenhua Ding, Tianyang Zhong, Jingao Xu, Yunhao Liu, Xinlei Chen",
-       kw=["Embodied Perception","Survey","On-Device Acceleration","Event Camera"], kw_hl=["Impact Factor 30.4"],
-       sm="Surveys event-based perception for agile mobile agents (2014–2025): abstraction, algorithms, on-device acceleration and applications.",
-       ln=[("Paper","https://dl.acm.org/doi/pdf/10.1145/3786332")]),
-  dict(id="edmamba", first=False, venue="arXiv 2025", fig="edmamba.png", figalt="EDmamba architecture",
-       title="EDmamba: Rethinking Efficient Event Denoising with Spatiotemporal Decoupled SSMs", url="https://arxiv.org/abs/2505.05391",
-       hl=[], au="Ciyu Ruan, Zihang Gong, ME, Jingao Xu, Xinlei Chen",
-       kw=["Efficient Architecture (SSM)","Lightweight Model","Real-Time Inference","Event Denoising"],
-       sm="Two lightweight state-space branches handle spatial artifacts and temporal background noise: 88.9K parameters, 100K events in 68 ms (36× faster than recent Transformer baselines), best results on four benchmarks.",
-       ln=[("Paper","https://arxiv.org/abs/2505.05391")]),
- ]),
+    (
+        "Generative Retrieval &amp; Recommendation",
+        "semantic IDs, train-inference alignment, RL post-training",
+        [
+            dict(
+                id="wegr",
+                first=True,
+                venue="WWW 2027 submission",
+                fig="wegr.png",
+                figalt="WeGR framework: CoCo-VAE tokenization and DHPO preference alignment",
+                title="WeGR: Unified Generative Retrieval for Industrial Search Systems in WeChat",
+                url="https://arxiv.org/abs/2610.16979",
+                hl=["Deployed in WeChat Search"],
+                au="Jiajun Han*, ME*, Felix*, Liangsheng Xu, Ruiqi Yu, Yingdi Guo, Zongbing Wang, Xinhua Ye, Chenyan Hua, Xin Xie, Pengcheng Yang, Haijun Wu",
+                kw=["Generative Retrieval", "Semantic ID", "CoCo-VAE", "RL Post-Training (DHPO)"],
+                kw_hl=[],
+                sm="Addresses collaborative signal loss, codebook collapse, and sparse RL rewards in industrial generative retrieval. Introduces CoCo-VAE to fuse Q2I/I2I collaborative signals with codebook refresh and complementary regularization, alongside DHPO for coarse-to-fine preference optimization across SID hierarchies without an external reward model. Deployed in WeChat Search, achieving +2.54% orders, +1.51% CTR, −25.5% CPU, and −26.1% GPU overhead.",
+                ln=[("arXiv", "https://arxiv.org/abs/2610.16979")],
+            ),
+            dict(
+                id="acerec",
+                first=True,
+                venue="DASFAA submission",
+                fig="acerec.png",
+                figalt="ACERec framework: Attentive Token Merger and Intent Token for long semantic IDs",
+                title="Unleash the Potential of Long Semantic IDs for Generative Recommendation",
+                url="https://arxiv.org/abs/2602.13573",
+                hl=[],
+                au="Ming Xia*, ME*, Zhiqin Zhou*, Dongmin Huang",
+                kw=["Generative Recommendation", "Long Semantic ID", "OPQ", "Attentive Token Merger"],
+                kw_hl=[],
+                sm="Breaks the granularity–efficiency dilemma between expressive long semantic IDs and fast short-ID decoding. Builds long semantic IDs via OPQ, uses an Attentive Token Merger to compress them into compact latent tokens, and adds an Intent Token with dual-granularity supervision. Improves average NDCG@10 by +14.40% across 6 Amazon datasets, +44.48% Recall@10 over short-ID baselines at matched compute, and ~2.2× inference speedup.",
+                ln=[("arXiv", "https://arxiv.org/abs/2602.13573")],
+            ),
+        ],
+    ),
+    (
+        "Context &amp; Reasoning Compression",
+        "long-context compression, scaling laws, CoT efficiency",
+        [
+            dict(
+                id="ccor",
+                first=True,
+                venue="ICLR 2027 submission",
+                fig="ccor.png",
+                figalt="CCoR framework: reasoning-aware chunk selection and adaptive hybrid compression",
+                title="CCoR: Reasoning-Aware Context Compression via Submodular Information Gain",
+                url="https://openreview.net/forum?id=1yd42Deiyw",
+                hl=[],
+                au="Chengzhengxu Li*, ME*, Ruishan Guo, Xingyilang Yin, Xian Guo, Ming Xia",
+                kw=["Reasoning-Aware Compression", "Submodular Information Gain", "Hybrid Context", "RL Post-Training"],
+                kw_hl=[],
+                sm="Preserves multi-step reasoning evidence under aggressive long-context compression. Selects critical chunks via submodular information gain jointly modeling reasoning sufficiency and necessity, and combines hybrid context compression with reinforcement learning to optimize post-compression generation. Achieves +9.23% average F1 over SOTA at 8× compression on NaturalQA, 2WikiMQA, and HotpotQA.",
+                ln=[("OpenReview", "https://openreview.net/forum?id=1yd42Deiyw")],
+            ),
+            dict(
+                id="tac",
+                first=True,
+                venue="ICLR 2027 submission",
+                fig="tac.png",
+                figalt="TaC-C framework: Thinking as Compression with reward-driven budget control",
+                title="Thinking as Compression: Your Reasoning Model is Secretly a Context Compressor",
+                url="https://arxiv.org/abs/2605.28713",
+                hl=[],
+                au="ME, Yibing Liu, Chengzhengxu Li, Yu Liang, Yan Wang, Yueyang Zhang, Kecheng Chen, Zhaohan Zhang, Zhiyuan Sun, Daiting Shi",
+                kw=["Long-Context LLM", "Context Compression", "Reasoning Models", "RL Optimization"],
+                kw_hl=[],
+                sm="Proposes Thinking as Compression (TaC), revealing that reasoning models can natively condense long inputs into reusable compressed thinking traces without auxiliary compression modules. Using multi-dimensional reward-driven optimization (TaC-C), lifts average F1 by +17.4%–23.4% and EM by +15.7%–21.7% at 4× and 8× compression on Qwen3-8B and LLaMA-3.1-8B-Instruct while lowering latency and generalizing across downstream models.",
+                ln=[("arXiv", "https://arxiv.org/abs/2605.28713")],
+            ),
+            dict(
+                id="whenless",
+                first=False,
+                venue="NeurIPS 2026",
+                fig="whenless.png",
+                figalt="The LLM scaling paradox in context compression",
+                title="When Less is More: The LLM Scaling Paradox in Context Compression",
+                url="https://arxiv.org/abs/2602.09789",
+                hl=["CCF-A"],
+                au="Ruishan Guo*, Yibing Liu*, ME, Yan Wang, Yueyang Zhang, Long Xia, Kecheng Chen, Zhiyuan Sun, Daiting Shi",
+                kw=["Long-Context LLM", "Context Compression", "Scaling Laws", "Diagnostic Benchmark"],
+                kw_hl=[],
+                sm="Systematically studies compressor scaling versus information faithfulness and uncovers the Size-Fidelity Paradox: larger compressors achieve lower training loss and higher surface reconstruction scores yet lose factual fidelity. Introduces diagnostic evaluations locating knowledge overwriting and semantic drift as core distortion modes, alongside the CoFiBench benchmark.",
+                ln=[
+                    ("arXiv", "https://arxiv.org/abs/2602.09789"),
+                    ("Project page", "https://rshnnn.github.io/When-Less-Is-More/"),
+                    ("Code", "https://github.com/Rshnnn/When-Less-Is-More"),
+                    ("Dataset", "https://huggingface.co/datasets/Rshnn/CoFiBench"),
+                ],
+            ),
+            dict(
+                id="ucot",
+                first=False,
+                venue="ACL 2026",
+                fig="ucot.png",
+                figalt="Upfront Chain-of-Thought (UCoT) cooperative compression framework",
+                title="Can Reasoning Path still be Effective as Input? Bridging Post-Reasoning to Chain-of-Thought Compression",
+                url="https://aclanthology.org/2026.acl-long.1810/",
+                hl=["CCF-A"],
+                au="Chengzhengxu Li, Xiaoming Liu, Zhaohan Zhang, Shengchao Liu, ME, Yu Lan, Cong Wang, Chao Shen",
+                kw=["CoT Compression", "Post-Reasoning", "Latent Reasoning", "LLM Efficiency"],
+                kw_hl=[],
+                sm="Proposes Upfront Chain-of-Thought (UCoT), a small-compressor / large-executor workflow that distills reasoning paths into dense continuous upfront-thinking embeddings and trains the executor with semantic alignment loss and reward optimization. On Qwen2.5-7B with GSM8K, cuts reasoning token usage by 50% while beating TokenSkip by +3.08% accuracy, generalizing strongly to HumanEval.",
+                ln=[
+                    ("Paper (ACL)", "https://aclanthology.org/2026.acl-long.1810/"),
+                    ("arXiv", "https://arxiv.org/abs/2510.08647"),
+                    ("Code", "https://github.com/czx-li/UCoT"),
+                ],
+            ),
+        ],
+    ),
+    (
+        "Machine-Generated Text Detection",
+        "domain generalization, disentangled MoE, spectral alignment",
+        [
+            dict(
+                id="deer",
+                first=True,
+                venue="ARR Oct submission",
+                fig="deer.png",
+                figalt="DEER framework: Disentangled Mixture of Experts with RL instance-adaptive routing",
+                title="DEER: Disentangled Mixture of Experts with Instance-Adaptive Routing for Generalizable Machine-Generated Text Detection",
+                url="https://arxiv.org/abs/2511.01192",
+                hl=[],
+                au="ME, Xiaoming Liu, Hongyang Chen, Chengzhengxu Li, Zhaohan Zhang, Shengchao Liu, Yu Lan, Cong Wang, Chao Shen",
+                kw=["MGT Detection", "Disentangled MoE", "RL Routing", "Domain Generalization"],
+                kw_hl=[],
+                sm="Mitigates severe cross-domain degradation in LLM-generated text detection under distribution shift. Combines a Disentangled Mixture-of-Experts architecture—separating shared cross-domain representations from domain-specific complementary cues—with an RL router for instance-adaptive expert selection. Across 10 benchmarks, improves cross-domain F1 by +5.32% and in-domain F1 by +1.39% over SOTA.",
+                ln=[("arXiv", "https://arxiv.org/abs/2511.01192")],
+            ),
+            dict(
+                id="mgtprism",
+                first=False,
+                venue="AAAI 2026",
+                fig="mgtprism.svg",
+                figalt="MGT-Prism framework: frequency-domain low-frequency filtering and spectral alignment",
+                title="MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment",
+                url="https://ojs.aaai.org/index.php/AAAI/article/view/40485",
+                hl=["CCF-A"],
+                au="Shengchao Liu, Xiaoming Liu, Chengzhengxu Li, Zhaohan Zhang, ME, Yu Lan, Shuai Xiao",
+                kw=["MGT Detection", "Frequency Domain", "Spectral Alignment", "Domain Generalization"],
+                kw_hl=[],
+                sm="Tackles cross-domain and cross-generator MGT detection from the frequency domain using Discrete Fourier Transform. Introduces low-frequency filtering to discard domain-sensitive style and topic shifts alongside spectral alignment and feature-alignment losses to align intra-class distributions. Outperforms prior SOTA across 11 benchmarks by +0.90% accuracy and +0.92% F1 on average.",
+                ln=[
+                    ("Paper (AAAI)", "https://ojs.aaai.org/index.php/AAAI/article/view/40485"),
+                    ("arXiv", "https://arxiv.org/abs/2508.13768"),
+                    ("Code", "https://github.com/lsc-1/MGT-Prism"),
+                ],
+            ),
+        ],
+    ),
 ]
+
 
 def pub_row(p):
     hl = ''.join(f'<span class="tag tag-hl">{h}</span>' for h in p['hl'])
@@ -94,6 +200,7 @@ def pub_row(p):
             <p class="pub-links">{links(p['ln'])}</p>
           </div>
         </article>'''
+
 
 pubs_html = ''
 for area, sub, items in PUBS:
