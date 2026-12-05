@@ -1,6 +1,6 @@
 // Guoxin Ma — personal homepage interactions
 (() => {
-  // ---- theme toggle ----
+  // ---- theme & language toggles ----
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
   const syncToggle = () => {
@@ -14,6 +14,31 @@
     });
     syncToggle();
   }
+
+  const TITLES = {
+    en: 'Guoxin Ma · Generative Retrieval & Efficient LLMs',
+    zh: '马国鑫 · 生成式检索与高效大模型',
+  };
+  const langToggle = document.getElementById('langToggle');
+  const applyLang = (lang, persist) => {
+    const next = lang === 'zh' ? 'zh' : 'en';
+    root.dataset.lang = next;
+    root.lang = next === 'zh' ? 'zh-CN' : 'en';
+    document.title = TITLES[next];
+    if (persist) {
+      try { localStorage.setItem('lang', next); } catch (e) {}
+    }
+    if (langToggle) {
+      langToggle.setAttribute('aria-pressed', String(next === 'zh'));
+      langToggle.setAttribute('aria-label', next === 'zh' ? 'Switch to English' : '切换为中文');
+    }
+  };
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      applyLang(root.dataset.lang === 'zh' ? 'en' : 'zh', true);
+    });
+  }
+  applyLang(root.dataset.lang || 'en', false);
 
   // ---- publication filter tabs ----
   const tabs = [...document.querySelectorAll('.pub-tab')];

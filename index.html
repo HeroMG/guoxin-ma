@@ -1,26 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Guoxin Ma, M.S. student at Xi'an Jiaotong University, working on generative retrieval, LLM context and reasoning compression, RL post-training, and trustworthy AI.">
+<meta name="description" content="Guoxin Ma, M.S. student at Xi'an Jiaotong University, working on generative retrieval, LLM context and reasoning compression, recursive self-improvement (RSI), and trustworthy AI.">
 <meta name="keywords" content="Guoxin Ma, 马国鑫, Xi'an Jiaotong University, North China Electric Power University, Tencent WXG, WeChat Search, Baidu MEG, Ernie Assistant, generative retrieval, semantic ID, RL post-training, GRPO, context compression, chain-of-thought compression, recursive self-improvement, RSI, machine-generated text detection">
 <title>Guoxin Ma · Generative Retrieval &amp; Efficient LLMs</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>
-  // apply the saved theme before first paint
+  // apply saved theme and language before first paint
   (function () {
     try {
       var t = localStorage.getItem('theme');
       if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     } catch (e) {}
+    try {
+      var q = typeof URLSearchParams === 'function' ? new URLSearchParams(location.search).get('lang') : '';
+      var l = (q === 'zh' || q === 'en') ? q : localStorage.getItem('lang');
+      if (l !== 'zh' && l !== 'en') l = 'en';
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      if (l === 'zh') document.title = '马国鑫 · 生成式检索与高效大模型';
+    } catch (e) {}
   })();
 </script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content"><span data-en>Skip to content</span><span data-zh>跳转到正文</span></a>
 
 <!-- shared icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,21 +41,24 @@
 
 <header class="bar">
   <div class="frame bar-inner">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">GM</span><span>Guoxin Ma</span></a>
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">GM</span><span class="brand-name"><span data-en>Guoxin Ma</span><span data-zh>马国鑫</span></span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#top" data-nav="top">Home</a>
-      <a href="#research" data-nav="research">Research</a>
-      <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#publications" data-nav="publications"><span class="nav-full">Publications</span><span class="nav-short">Papers</span></a>
-      <a href="#education" data-nav="education">Education</a>
+      <a href="#top" data-nav="top"><span data-en>Home</span><span data-zh>首页</span></a>
+      <a href="#research" data-nav="research"><span data-en>Research</span><span data-zh>研究</span></a>
+      <a href="#experience" data-nav="experience"><span data-en>Experience</span><span data-zh>经历</span></a>
+      <a href="#publications" data-nav="publications"><span data-en><span class="nav-full">Publications</span><span class="nav-short">Papers</span></span><span data-zh>论文</span></a>
+      <a href="#education" data-nav="education"><span data-en>Education</span><span data-zh>教育</span></a>
     </nav>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="切换为中文" aria-pressed="false">
+      <span data-en>中文</span><span data-zh>EN</span>
+    </button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
       <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
     </button>
     <nav class="profile-links header-profiles" aria-label="Profiles and contact">
-      <a href="mailto:guoxinma9@gmail.com" title="Email"><svg class="profile-icon"><use href="#i-mail"/></svg><span class="profile-label">Email</span></a>
+      <a href="mailto:guoxinma9@gmail.com" title="guoxinma9@gmail.com"><svg class="profile-icon"><use href="#i-mail"/></svg><span class="profile-label"><span data-en>Email</span><span data-zh>邮箱</span></span></a>
       <a href="https://github.com/HeroMG" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="profile-icon"><use href="#i-github"/></svg><span class="profile-label">GitHub</span></a>
-      <a href="https://scholar.google.com/citations?user=z1YyqtAAAAAJ" title="Google Scholar" target="_blank" rel="noopener noreferrer"><img class="profile-icon" src="assets/logos/scholar.png" alt=""><span class="profile-label">Google Scholar</span></a>
+      <a href="https://scholar.google.com/citations?user=z1YyqtAAAAAJ" title="Google Scholar" target="_blank" rel="noopener noreferrer"><img class="profile-icon" src="assets/logos/scholar.png" alt=""><span class="profile-label"><span data-en>Google Scholar</span><span data-zh>谷歌学术</span></span></a>
     </nav>
   </div>
 </header>
@@ -59,9 +70,10 @@
     <div class="hero-identity">
       <p class="hero-affiliation">
         <span class="institution-mark" aria-hidden="true"><img src="assets/logos/xjtu.png" alt=""></span>
-        <span><a href="https://en.xjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Xi’an Jiaotong University</a><span class="dot">·</span><strong>M.S. Student</strong></span>
+        <span data-en><a href="https://en.xjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Xi’an Jiaotong University</a><span class="dot">·</span><strong>M.S. Student</strong></span>
+        <span data-zh><a href="https://en.xjtu.edu.cn/" target="_blank" rel="noopener noreferrer">西安交通大学</a><span class="dot">·</span><strong>硕士研究生</strong></span>
       </p>
-      <h1 id="name">Guoxin Ma <span class="cn-name">马国鑫</span></h1>
+      <h1 id="name"><span data-en>Guoxin Ma <span class="cn-name">马国鑫</span></span><span data-zh>马国鑫 <span class="cn-name">Guoxin Ma</span></span></h1>
     </div>
 
     <aside class="hero-side">
@@ -69,37 +81,47 @@
         <img src="assets/portrait.jpg" alt="Portrait of Guoxin Ma" onerror="this.remove()">
       </figure>
       <nav class="profile-links hero-contacts" aria-label="Contact links">
-        <a href="mailto:guoxinma9@gmail.com"><svg class="profile-icon"><use href="#i-mail"/></svg><span>Email</span></a>
+        <a href="mailto:guoxinma9@gmail.com"><svg class="profile-icon"><use href="#i-mail"/></svg><span>guoxinma9@gmail.com</span></a>
         <a href="https://github.com/HeroMG" target="_blank" rel="noopener noreferrer"><svg class="profile-icon"><use href="#i-github"/></svg><span>GitHub</span></a>
-        <a href="https://scholar.google.com/citations?user=z1YyqtAAAAAJ" target="_blank" rel="noopener noreferrer"><img class="profile-icon" src="assets/logos/scholar.png" alt=""><span>Google Scholar</span></a>
+        <a href="https://scholar.google.com/citations?user=z1YyqtAAAAAJ" target="_blank" rel="noopener noreferrer"><img class="profile-icon" src="assets/logos/scholar.png" alt=""><span data-en>Google Scholar</span><span data-zh>谷歌学术</span></a>
       </nav>
     </aside>
 
-    <div class="hero-bio prose">
+    <div class="hero-bio prose" data-en>
       <p>I am Guoxin Ma, an M.S. student in Cyberspace Security at <a href="https://en.xjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Xi’an Jiaotong University</a>, advised by Prof. <a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer">Xiaoming Liu</a>. My work aims to make large language models and large-scale retrieval systems more efficient, self-improving, and trustworthy.</p>
       <p>Most recently, I was a Search LLM Algorithm Intern at <strong>WeChat, Tencent</strong>, working on generative retrieval for industrial search systems. Previously, I worked with Dr. <a href="https://bierone.github.io/" target="_blank" rel="noopener noreferrer">Yibing Liu</a> at <strong>Baidu AI Search</strong> on long-context LLM compression and efficient inference.</p>
       <p><strong>Research interests:</strong> Generative Retrieval &amp; Recommendation, Context &amp; Reasoning Compression, Recursive Self-Improvement (RSI), and Trustworthy AI.</p>
-      <p class="hello">I am always excited to collaborate with researchers and engineers on interesting problems—whether exploring new ideas, brainstorming, or teaming up on a project. Feel free to reach out via <a href="mailto:guoxinma9@gmail.com">email</a>!</p>
+      <p class="hello">I am always excited to collaborate with researchers and engineers on interesting problems—whether exploring new ideas, brainstorming, or teaming up on a project. Feel free to reach out via email at <a href="mailto:guoxinma9@gmail.com">guoxinma9@gmail.com</a>!</p>
+    </div>
+
+    <div class="hero-bio prose" data-zh>
+      <p>我是马国鑫，现就读于<a href="https://en.xjtu.edu.cn/" target="_blank" rel="noopener noreferrer">西安交通大学</a>网络与信息安全专业，硕士研究生在读，师从<a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer">刘晓明教授</a>。我的研究致力于让大语言模型与大规模检索系统更加高效、可自我演进且可信。</p>
+      <p>此前，我曾在<strong>腾讯微信</strong>担任搜索大模型算法实习生，围绕大规模搜索场景开展生成式召回算法研发；在此之前，我在<strong>百度 AI 搜索</strong>与 <a href="https://bierone.github.io/" target="_blank" rel="noopener noreferrer">Yibing Liu</a> 博士合作，从事长上下文大模型压缩与高效推理研究。</p>
+      <p><strong>研究方向：</strong>生成式检索与推荐、上下文与推理压缩、递归自我改进（RSI），以及可信人工智能。</p>
+      <p class="hello">非常期待与各位研究者及工程师交流合作——无论是探讨新想法、学术讨论还是联合推进项目，都欢迎通过邮件联系我：<a href="mailto:guoxinma9@gmail.com">guoxinma9@gmail.com</a>！</p>
     </div>
   </section>
 
   <!-- ============================== research ============================== -->
   <section class="band" id="research" aria-labelledby="research-title">
-    <header class="band-head"><h2 id="research-title">Research Highlights</h2><a class="text-link" href="#publications">All publications<svg class="jump"><use href="#i-arrow"/></svg></a></header>
+    <header class="band-head"><h2 id="research-title"><span data-en>Research Highlights</span><span data-zh>研究方向</span></h2><a class="text-link" href="#publications"><span data-en>All publications</span><span data-zh>全部论文</span><svg class="jump"><use href="#i-arrow"/></svg></a></header>
     <div class="research-grid">
       <section class="research-card">
-        <h3><span class="research-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="m15.8 15.8 4.4 4.4"/></svg></span>Generative Retrieval &amp; Recommendation</h3>
-        <p>Behavior-aware Semantic ID tokenization, long-ID compression, and preference alignment deployed at industrial scale.</p>
+        <h3><span class="research-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="m15.8 15.8 4.4 4.4"/></svg></span><span data-en>Generative Retrieval &amp; Recommendation</span><span data-zh>生成式检索与推荐</span></h3>
+        <p data-en>Behavior-aware Semantic ID tokenization, long-ID compression, and preference alignment deployed at industrial scale.</p>
+        <p data-zh>面向工业级检索与推荐场景的行为感知语义 ID 构建、长序列压缩与偏好对齐。</p>
         <ul class="research-links"><li><a href="#paper-wegr">WeGR</a></li><li><a href="#paper-acerec">ACERec</a></li></ul>
       </section>
       <section class="research-card">
-        <h3><span class="research-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span>Context &amp; Reasoning Compression</h3>
-        <p>Reasoning-aware context selection, thinking-as-compression, Chain-of-Thought condensation, and scaling laws for faithfulness.</p>
+        <h3><span class="research-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span data-en>Context &amp; Reasoning Compression</span><span data-zh>上下文与推理压缩</span></h3>
+        <p data-en>Reasoning-aware context selection, thinking-as-compression, Chain-of-Thought condensation, and scaling laws for faithfulness.</p>
+        <p data-zh>推理感知上下文选择、以思代压（Thinking as Compression）、思维链压缩及信息保真缩放规律。</p>
         <ul class="research-links"><li><a href="#paper-ccor">CCoR</a></li><li><a href="#paper-tac">TaC</a></li><li><a href="#paper-whenless">When Less is More</a></li><li><a href="#paper-ucot">UCoT</a></li></ul>
       </section>
       <section class="research-card">
-        <h3><span class="research-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 5 6.3v5.4c0 4.6 3 8.1 7 9.3 4-1.2 7-4.7 7-9.3V6.3z"/><path d="m9.2 12.1 2 2 3.8-4"/></svg></span>Machine-Generated Text Detection</h3>
-        <p>Cross-domain and cross-generator generalization via disentangled Mixture-of-Experts and frequency-domain alignment.</p>
+        <h3><span class="research-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 5 6.3v5.4c0 4.6 3 8.1 7 9.3 4-1.2 7-4.7 7-9.3V6.3z"/><path d="m9.2 12.1 2 2 3.8-4"/></svg></span><span data-en>Machine-Generated Text Detection</span><span data-zh>机器生成文本检测</span></h3>
+        <p data-en>Cross-domain and cross-generator generalization via disentangled Mixture-of-Experts and frequency-domain alignment.</p>
+        <p data-zh>基于解耦混合专家架构与频域对齐的跨域、跨生成器机器生成文本鲁棒检测。</p>
         <ul class="research-links"><li><a href="#paper-deer">DEER</a></li><li><a href="#paper-mgtprism">MGT-Prism</a></li></ul>
       </section>
     </div>
@@ -107,22 +129,22 @@
 
   <!-- ============================== experience ============================== -->
   <section class="band" id="experience" aria-labelledby="exp-title">
-    <header class="band-head"><h2 id="exp-title">Experience</h2></header>
+    <header class="band-head"><h2 id="exp-title"><span data-en>Experience</span><span data-zh>实习与科研经历</span></h2></header>
     <ul class="timeline">
       <li>
         <time>2026.06 – 2026.12</time>
-        <p><img class="tl-logo" src="assets/logos/wechat_round.png" alt="WeChat"><strong>WeChat</strong> <span class="at">@</span> <img class="tl-wordmark tencent" src="assets/logos/tencent.png" alt="Tencent"></p>
-        <span class="tl-role">Search LLM Algorithm Intern</span>
+        <p><img class="tl-logo" src="assets/logos/wechat_round.png" alt="WeChat"><strong data-en>WeChat</strong><strong data-zh>微信</strong> <span class="at">@</span> <img class="tl-wordmark tencent" src="assets/logos/tencent.png" alt="Tencent"></p>
+        <span class="tl-role"><span data-en>Search LLM Algorithm Intern</span><span data-zh>搜索大模型算法实习生</span></span>
       </li>
       <li>
         <time>2026.01 – 2026.06</time>
-        <p><img class="tl-logo" src="assets/logos/baidu_paw.png" alt="Baidu"><strong>Ernie Assistant</strong> <span class="at">@</span> Baidu <span class="adv">Mentored by <a href="https://bierone.github.io/" target="_blank" rel="noopener noreferrer">Yibing Liu</a></span></p>
-        <span class="tl-role">LLM Algorithm Intern</span>
+        <p><img class="tl-logo" src="assets/logos/baidu_paw.png" alt="Baidu"><strong data-en>Ernie Assistant</strong><strong data-zh>文心助手</strong> <span class="at">@</span> <span data-en>Baidu</span><span data-zh>百度</span> <span class="adv"><span data-en>Mentored by</span><span data-zh>Mentor：</span><a href="https://bierone.github.io/" target="_blank" rel="noopener noreferrer">Yibing Liu</a></span></p>
+        <span class="tl-role"><span data-en>LLM Algorithm Intern</span><span data-zh>大模型算法实习生</span></span>
       </li>
       <li>
-        <time>2024.09 – Present</time>
-        <p><img class="tl-logo" src="assets/logos/xjtu.png" alt="Xi’an Jiaotong University"><strong>Xi’an Jiaotong University</strong> <span class="adv">Advised by <a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer">Xiaoming Liu</a></span></p>
-        <span class="tl-role">Graduate Researcher</span>
+        <time><span data-en>2024.09 – Present</span><span data-zh>2024.09 – 至今</span></time>
+        <p><img class="tl-logo" src="assets/logos/xjtu.png" alt="Xi’an Jiaotong University"><strong data-en>Xi’an Jiaotong University</strong><strong data-zh>西安交通大学</strong> <span class="adv"><span data-en>Advised by</span><span data-zh>导师：</span><a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer"><span data-en>Xiaoming Liu</span><span data-zh>刘晓明</span></a></span></p>
+        <span class="tl-role"><span data-en>Graduate Researcher</span><span data-zh>硕士研究生</span></span>
       </li>
     </ul>
   </section>
@@ -130,26 +152,27 @@
   <!-- ============================== publications ============================== -->
   <section class="band" id="publications" aria-labelledby="pub-title">
     <header class="band-head">
-      <h2 id="pub-title">Publications</h2>
+      <h2 id="pub-title"><span data-en>Publications</span><span data-zh>论文发表</span></h2>
       <div class="pub-tabs" role="group" aria-label="Filter publications">
-        <button type="button" class="pub-tab" data-filter="all" aria-pressed="true">All publications <span>8</span></button>
-        <button type="button" class="pub-tab" data-filter="first" aria-pressed="false">First / co-first author <span>5</span></button>
+        <button type="button" class="pub-tab" data-filter="all" aria-pressed="true"><span data-en>All publications</span><span data-zh>全部论文</span> <span class="pub-count">8</span></button>
+        <button type="button" class="pub-tab" data-filter="first" aria-pressed="false"><span data-en>First / co-first author</span><span data-zh>一作 / 共一</span> <span class="pub-count">5</span></button>
       </div>
     </header>
-    <p class="pub-legend"><span><strong>*</strong> equal contribution</span><span class="tag tag-first">first / co-first author</span><span class="tag tag-co">co-author</span></p>
+    <p class="pub-legend"><span><strong>*</strong> <span data-en>equal contribution</span><span data-zh>共同第一作者</span></span><span class="tag tag-first"><span data-en>first / co-first author</span><span data-zh>一作 / 共一</span></span><span class="tag tag-co"><span data-en>co-author</span><span data-zh>合作作者</span></span></p>
 
       <section class="pub-group">
-        <header class="pub-area"><h3>Generative Retrieval &amp; Recommendation</h3><span>semantic IDs, train-inference alignment, RL post-training</span></header>
+        <header class="pub-area"><h3><span data-en>Generative Retrieval &amp; Recommendation</span><span data-zh>生成式检索与推荐</span></h3><span class="pub-sub"><span data-en>semantic IDs, train-inference alignment, RL post-training</span><span data-zh>语义 ID、训推对齐、强化学习后训练</span></span></header>
         <article class="pub-row" id="paper-wegr" data-first="1">
           <button class="pub-figure" type="button" data-lightbox="assets/papers/wegr.png" aria-label="Enlarge figure: WeGR framework: CoCo-VAE tokenization and DHPO preference alignment">
             <img src="assets/papers/wegr.png" alt="WeGR framework: CoCo-VAE tokenization and DHPO preference alignment" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag tag-first">WWW 2027 submission</span><span class="tag tag-hl">Deployed in WeChat Search</span></p>
+            <p class="pub-tags"><span class="tag tag-first"><span data-en>WWW 2027 submission</span><span data-zh>WWW 2027 在投</span></span><span class="tag tag-hl"><span data-en>Deployed in WeChat Search</span><span data-zh>已落地微信搜索</span></span></p>
             <h4><a href="https://arxiv.org/abs/2610.16979" target="_blank" rel="noopener noreferrer">WeGR: Unified Generative Retrieval for Industrial Search Systems in WeChat</a></h4>
             <p class="pub-authors">Jiajun Han*, <strong class="me">Guoxin Ma</strong>*, Felix*, Liangsheng Xu, Ruiqi Yu, Yingdi Guo, Zongbing Wang, Xinhua Ye, Chenyan Hua, Xin Xie, Pengcheng Yang, Haijun Wu</p>
             <ul class="kw"><li>Generative Retrieval</li><li>Semantic ID</li><li>CoCo-VAE</li><li>RL Post-Training (DHPO)</li></ul>
-            <p class="pub-summary">Addresses collaborative signal loss, codebook collapse, and sparse RL rewards in industrial generative retrieval. Introduces CoCo-VAE to fuse Q2I/I2I collaborative signals with codebook refresh and complementary regularization, alongside DHPO for coarse-to-fine preference optimization across SID hierarchies without an external reward model. Deployed in WeChat Search, achieving +2.54% orders, +1.51% CTR, −25.5% CPU, and −26.1% GPU overhead.</p>
+            <p class="pub-summary" data-en>Addresses collaborative signal loss, codebook collapse, and sparse RL rewards in industrial generative retrieval. Introduces CoCo-VAE to fuse Q2I/I2I collaborative signals with codebook refresh and complementary regularization, alongside DHPO for coarse-to-fine preference optimization across SID hierarchies without an external reward model. Deployed in WeChat Search, achieving +2.54% orders, +1.51% CTR, −25.5% CPU, and −26.1% GPU overhead.</p>
+            <p class="pub-summary" data-zh>针对工业搜索场景中生成式召回面临的协同信息丢失、码本坍塌与强化学习奖励稀疏问题，提出 WeGR 统一生成式检索框架。设计 CoCo-VAE 行为感知语义量化方法融合 Q2I/I2I 协同信号，结合码本刷新与互补正则化提升 SID 表征质量，并提出 DHPO 动态视野策略优化算法基于 SID 层次结构实现由粗到细的偏好学习。方案已落地微信搜索业务，线上实现订单量 +2.54%、CTR +1.51%，同时降低 25.5% CPU 和 26.1% GPU 资源开销。</p>
             <p class="pub-links"><a href="https://arxiv.org/abs/2610.16979" target="_blank" rel="noopener noreferrer">arXiv</a></p>
           </div>
         </article>
@@ -158,27 +181,29 @@
             <img src="assets/papers/acerec.png" alt="ACERec framework: Attentive Token Merger and Intent Token for long semantic IDs" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag tag-first">DASFAA submission</span></p>
+            <p class="pub-tags"><span class="tag tag-first"><span data-en>DASFAA 2027 submission</span><span data-zh>DASFAA 2027 在投</span></span></p>
             <h4><a href="https://arxiv.org/abs/2602.13573" target="_blank" rel="noopener noreferrer">Unleash the Potential of Long Semantic IDs for Generative Recommendation</a></h4>
             <p class="pub-authors">Ming Xia*, <strong class="me">Guoxin Ma</strong>*, Zhiqin Zhou*, Dongmin Huang</p>
             <ul class="kw"><li>Generative Recommendation</li><li>Long Semantic ID</li><li>OPQ</li><li>Attentive Token Merger</li></ul>
-            <p class="pub-summary">Breaks the granularity–efficiency dilemma between expressive long semantic IDs and fast short-ID decoding. Builds long semantic IDs via OPQ, uses an Attentive Token Merger to compress them into compact latent tokens, and adds an Intent Token with dual-granularity supervision. Improves average NDCG@10 by +14.40% across 6 Amazon datasets, +44.48% Recall@10 over short-ID baselines at matched compute, and ~2.2× inference speedup.</p>
+            <p class="pub-summary" data-en>Breaks the granularity–efficiency dilemma between expressive long semantic IDs and fast short-ID decoding. Builds long semantic IDs via OPQ, uses an Attentive Token Merger to compress them into compact latent tokens, and adds an Intent Token with dual-granularity supervision. Improves average NDCG@10 by +14.40% across 6 Amazon datasets, +44.48% Recall@10 over short-ID baselines at matched compute, and ~2.2× inference speedup.</p>
+            <p class="pub-summary" data-zh>针对生成式推荐中长语义 ID 语义丰富但计算开销高、短语义 ID 推理高效但语义受限的矛盾，提出 ACERec 框架。基于 OPQ 构建长语义 ID 并设计 Attentive Token Merger 自适应压缩为紧凑隐表示，同时引入 Intent Token 与双粒度监督强化用户意图建模与语义对齐。在 6 个 Amazon 数据集上平均提升 14.40% NDCG@10，同算力下较短 ID 基线提升 44.48% Recall@10，并实现约 2.2× 推理加速。</p>
             <p class="pub-links"><a href="https://arxiv.org/abs/2602.13573" target="_blank" rel="noopener noreferrer">arXiv</a></p>
           </div>
         </article>
       </section>
       <section class="pub-group">
-        <header class="pub-area"><h3>Context &amp; Reasoning Compression</h3><span>long-context compression, scaling laws, CoT efficiency</span></header>
+        <header class="pub-area"><h3><span data-en>Context &amp; Reasoning Compression</span><span data-zh>上下文与推理压缩</span></h3><span class="pub-sub"><span data-en>long-context compression, scaling laws, CoT efficiency</span><span data-zh>长上下文压缩、缩放定律、思维链高效推理</span></span></header>
         <article class="pub-row" id="paper-ccor" data-first="1">
           <button class="pub-figure" type="button" data-lightbox="assets/papers/ccor.png" aria-label="Enlarge figure: CCoR framework: reasoning-aware chunk selection and adaptive hybrid compression">
             <img src="assets/papers/ccor.png" alt="CCoR framework: reasoning-aware chunk selection and adaptive hybrid compression" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag tag-first">ICLR 2027 submission</span></p>
+            <p class="pub-tags"><span class="tag tag-first"><span data-en>ICLR 2027 submission</span><span data-zh>ICLR 2027 在投</span></span></p>
             <h4><a href="https://openreview.net/forum?id=1yd42Deiyw" target="_blank" rel="noopener noreferrer">CCoR: Reasoning-Aware Context Compression via Submodular Information Gain</a></h4>
             <p class="pub-authors">Chengzhengxu Li*, <strong class="me">Guoxin Ma</strong>*, Ruishan Guo, Xingyilang Yin, Xian Guo, Ming Xia</p>
             <ul class="kw"><li>Reasoning-Aware Compression</li><li>Submodular Information Gain</li><li>Hybrid Context</li><li>RL Post-Training</li></ul>
-            <p class="pub-summary">Preserves multi-step reasoning evidence under aggressive long-context compression. Selects critical chunks via submodular information gain jointly modeling reasoning sufficiency and necessity, and combines hybrid context compression with reinforcement learning to optimize post-compression generation. Achieves +9.23% average F1 over SOTA at 8× compression on NaturalQA, 2WikiMQA, and HotpotQA.</p>
+            <p class="pub-summary" data-en>Preserves multi-step reasoning evidence under aggressive long-context compression. Selects critical chunks via submodular information gain jointly modeling reasoning sufficiency and necessity, and combines hybrid context compression with reinforcement learning to optimize post-compression generation. Achieves +9.23% average F1 over SOTA at 8× compression on NaturalQA, 2WikiMQA, and HotpotQA.</p>
+            <p class="pub-summary" data-zh>针对大语言模型长上下文场景中的计算开销与推理证据丢失问题，提出 CCoR 推理感知上下文压缩框架。设计基于子模信息增益的 Chunk 选择机制，联合建模推理充分性与必要性以保留关键推理证据，并结合混合上下文压缩策略与强化学习优化压缩后生成能力。在 NaturalQA、2WikiMQA 和 HotpotQA 上，8× 压缩条件下相比 SOTA 平均 F1 提升 9.23%。</p>
             <p class="pub-links"><a href="https://openreview.net/forum?id=1yd42Deiyw" target="_blank" rel="noopener noreferrer">OpenReview</a></p>
           </div>
         </article>
@@ -187,11 +212,12 @@
             <img src="assets/papers/tac.png" alt="TaC-C framework: Thinking as Compression with reward-driven budget control" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag tag-first">ICLR 2027 submission</span></p>
+            <p class="pub-tags"><span class="tag tag-first"><span data-en>ICLR 2027 submission</span><span data-zh>ICLR 2027 在投</span></span></p>
             <h4><a href="https://arxiv.org/abs/2605.28713" target="_blank" rel="noopener noreferrer">Thinking as Compression: Your Reasoning Model is Secretly a Context Compressor</a></h4>
             <p class="pub-authors"><strong class="me">Guoxin Ma</strong>, Yibing Liu, Chengzhengxu Li, Yu Liang, Yan Wang, Yueyang Zhang, Kecheng Chen, Zhaohan Zhang, Zhiyuan Sun, Daiting Shi</p>
             <ul class="kw"><li>Long-Context LLM</li><li>Context Compression</li><li>Reasoning Models</li><li>RL Optimization</li></ul>
-            <p class="pub-summary">Proposes Thinking as Compression (TaC), revealing that reasoning models can natively condense long inputs into reusable compressed thinking traces without auxiliary compression modules. Using multi-dimensional reward-driven optimization (TaC-C), lifts average F1 by +17.4%–23.4% and EM by +15.7%–21.7% at 4× and 8× compression on Qwen3-8B and LLaMA-3.1-8B-Instruct while lowering latency and generalizing across downstream models.</p>
+            <p class="pub-summary" data-en>Proposes Thinking as Compression (TaC), revealing that reasoning models can natively condense long inputs into reusable compressed thinking traces without auxiliary compression modules. Using multi-dimensional reward-driven optimization (TaC-C), lifts average F1 by +17.4%–23.4% and EM by +15.7%–21.7% at 4× and 8× compression on Qwen3-8B and LLaMA-3.1-8B-Instruct while lowering latency and generalizing across downstream models.</p>
+            <p class="pub-summary" data-zh>从模型自身推理能力视角提出 Thinking as Compression (TaC) 范式，揭示推理模型无需额外压缩模块即可原生压缩长上下文。进一步通过多维度奖励驱动优化（TaC-C）将思维轨迹转化为可复用压缩上下文，在 Qwen3-8B 与 LLaMA-3.1-8B-Instruct 的 4×/8× 压缩条件下平均 F1 提升 17.4%–23.4%、EM 提升 15.7%–21.7%，显著降低推理延迟并展现跨下游模型泛化能力。</p>
             <p class="pub-links"><a href="https://arxiv.org/abs/2605.28713" target="_blank" rel="noopener noreferrer">arXiv</a></p>
           </div>
         </article>
@@ -204,8 +230,9 @@
             <h4><a href="https://arxiv.org/abs/2602.09789" target="_blank" rel="noopener noreferrer">When Less is More: The LLM Scaling Paradox in Context Compression</a></h4>
             <p class="pub-authors">Ruishan Guo*, Yibing Liu*, <strong class="me">Guoxin Ma</strong>, Yan Wang, Yueyang Zhang, Long Xia, Kecheng Chen, Zhiyuan Sun, Daiting Shi</p>
             <ul class="kw"><li>Long-Context LLM</li><li>Context Compression</li><li>Scaling Laws</li><li>Diagnostic Benchmark</li></ul>
-            <p class="pub-summary">Systematically studies compressor scaling versus information faithfulness and uncovers the Size-Fidelity Paradox: larger compressors achieve lower training loss and higher surface reconstruction scores yet lose factual fidelity. Introduces diagnostic evaluations locating knowledge overwriting and semantic drift as core distortion modes, alongside the CoFiBench benchmark.</p>
-            <p class="pub-links"><a href="https://arxiv.org/abs/2602.09789" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://rshnnn.github.io/When-Less-Is-More/" target="_blank" rel="noopener noreferrer">Project page</a><a href="https://github.com/Rshnnn/When-Less-Is-More" target="_blank" rel="noopener noreferrer">Code</a><a href="https://huggingface.co/datasets/Rshnn/CoFiBench" target="_blank" rel="noopener noreferrer">Dataset</a></p>
+            <p class="pub-summary" data-en>Systematically studies compressor scaling versus information faithfulness and uncovers the Size-Fidelity Paradox: larger compressors achieve lower training loss and higher surface reconstruction scores yet lose factual fidelity. Introduces diagnostic evaluations locating knowledge overwriting and semantic drift as core distortion modes, alongside the CoFiBench benchmark.</p>
+            <p class="pub-summary" data-zh>围绕大语言模型上下文压缩任务系统研究模型规模与信息保真的关系，提出并验证 Size-Fidelity Paradox：更大压缩器虽可取得更低训练损失与更高表面重建指标，但在事实忠实性与细粒度语义上更易失真。构建诊断评测与 CoFiBench 基准，定位 knowledge overwriting 与 semantic drift 两类核心失真模式。</p>
+            <p class="pub-links"><a href="https://arxiv.org/abs/2602.09789" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://rshnnn.github.io/When-Less-Is-More/" target="_blank" rel="noopener noreferrer"><span data-en>Project page</span><span data-zh>项目主页</span></a><a href="https://github.com/Rshnnn/When-Less-Is-More" target="_blank" rel="noopener noreferrer"><span data-en>Code</span><span data-zh>代码</span></a><a href="https://huggingface.co/datasets/Rshnn/CoFiBench" target="_blank" rel="noopener noreferrer"><span data-en>Dataset</span><span data-zh>数据集</span></a></p>
           </div>
         </article>
         <article class="pub-row" id="paper-ucot">
@@ -213,27 +240,29 @@
             <img src="assets/papers/ucot.png" alt="Upfront Chain-of-Thought (UCoT) cooperative compression framework" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag tag-co">ACL 2026</span><span class="tag tag-hl">CCF-A</span></p>
+            <p class="pub-tags"><span class="tag tag-co">ACL 2026 Main</span><span class="tag tag-hl">CCF-A</span></p>
             <h4><a href="https://aclanthology.org/2026.acl-long.1810/" target="_blank" rel="noopener noreferrer">Can Reasoning Path still be Effective as Input? Bridging Post-Reasoning to Chain-of-Thought Compression</a></h4>
             <p class="pub-authors">Chengzhengxu Li, Xiaoming Liu, Zhaohan Zhang, Shengchao Liu, <strong class="me">Guoxin Ma</strong>, Yu Lan, Cong Wang, Chao Shen</p>
             <ul class="kw"><li>CoT Compression</li><li>Post-Reasoning</li><li>Latent Reasoning</li><li>LLM Efficiency</li></ul>
-            <p class="pub-summary">Proposes Upfront Chain-of-Thought (UCoT), a small-compressor / large-executor workflow that distills reasoning paths into dense continuous upfront-thinking embeddings and trains the executor with semantic alignment loss and reward optimization. On Qwen2.5-7B with GSM8K, cuts reasoning token usage by 50% while beating TokenSkip by +3.08% accuracy, generalizing strongly to HumanEval.</p>
-            <p class="pub-links"><a href="https://aclanthology.org/2026.acl-long.1810/" target="_blank" rel="noopener noreferrer">Paper (ACL)</a><a href="https://arxiv.org/abs/2510.08647" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/czx-li/UCoT" target="_blank" rel="noopener noreferrer">Code</a></p>
+            <p class="pub-summary" data-en>Proposes Upfront Chain-of-Thought (UCoT), a small-compressor / large-executor workflow that distills reasoning paths into dense continuous upfront-thinking embeddings and trains the executor with semantic alignment loss and reward optimization. On Qwen2.5-7B with GSM8K, cuts reasoning token usage by 50% while beating TokenSkip by +3.08% accuracy, generalizing strongly to HumanEval.</p>
+            <p class="pub-summary" data-zh>针对长思维链推理的高计算成本与延迟问题，提出 Upfront Chain-of-Thought (UCoT) 小模型压缩器-大模型执行器协同框架：先将完整推理路径蒸馏为密集连续前置思维嵌入，再引入语义对齐损失与奖励机制训练执行器。在 Qwen2.5-7B 与 GSM8K 上减少 50% 推理 Token 消耗的同时，准确率超过 TokenSkip 3.08%，并在 HumanEval 上展现优异泛化。</p>
+            <p class="pub-links"><a href="https://aclanthology.org/2026.acl-long.1810/" target="_blank" rel="noopener noreferrer"><span data-en>Paper (ACL)</span><span data-zh>论文 (ACL)</span></a><a href="https://arxiv.org/abs/2510.08647" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/czx-li/UCoT" target="_blank" rel="noopener noreferrer"><span data-en>Code</span><span data-zh>代码</span></a></p>
           </div>
         </article>
       </section>
       <section class="pub-group">
-        <header class="pub-area"><h3>Machine-Generated Text Detection</h3><span>domain generalization, disentangled MoE, spectral alignment</span></header>
+        <header class="pub-area"><h3><span data-en>Machine-Generated Text Detection</span><span data-zh>机器生成文本检测</span></h3><span class="pub-sub"><span data-en>domain generalization, disentangled MoE, spectral alignment</span><span data-zh>跨域泛化、解耦专家路由、频域对齐</span></span></header>
         <article class="pub-row" id="paper-deer" data-first="1">
           <button class="pub-figure" type="button" data-lightbox="assets/papers/deer.png" aria-label="Enlarge figure: DEER framework: Disentangled Mixture of Experts with RL instance-adaptive routing">
             <img src="assets/papers/deer.png" alt="DEER framework: Disentangled Mixture of Experts with RL instance-adaptive routing" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag tag-first">ARR Oct submission</span></p>
+            <p class="pub-tags"><span class="tag tag-first"><span data-en>ARR Oct submission</span><span data-zh>ARR Oct 在投</span></span></p>
             <h4><a href="https://arxiv.org/abs/2511.01192" target="_blank" rel="noopener noreferrer">DEER: Disentangled Mixture of Experts with Instance-Adaptive Routing for Generalizable Machine-Generated Text Detection</a></h4>
             <p class="pub-authors"><strong class="me">Guoxin Ma</strong>, Xiaoming Liu, Hongyang Chen, Chengzhengxu Li, Zhaohan Zhang, Shengchao Liu, Yu Lan, Cong Wang, Chao Shen</p>
             <ul class="kw"><li>MGT Detection</li><li>Disentangled MoE</li><li>RL Routing</li><li>Domain Generalization</li></ul>
-            <p class="pub-summary">Mitigates severe cross-domain degradation in LLM-generated text detection under distribution shift. Combines a Disentangled Mixture-of-Experts architecture—separating shared cross-domain representations from domain-specific complementary cues—with an RL router for instance-adaptive expert selection. Across 10 benchmarks, improves cross-domain F1 by +5.32% and in-domain F1 by +1.39% over SOTA.</p>
+            <p class="pub-summary" data-en>Mitigates severe cross-domain degradation in LLM-generated text detection under distribution shift. Combines a Disentangled Mixture-of-Experts architecture—separating shared cross-domain representations from domain-specific complementary cues—with an RL router for instance-adaptive expert selection. Across 10 benchmarks, improves cross-domain F1 by +5.32% and in-domain F1 by +1.39% over SOTA.</p>
+            <p class="pub-summary" data-zh>针对机器生成文本检测在跨域分布偏移下的性能退化问题，提出 DEER 框架。设计解耦混合专家（DMoE）架构分别建模跨域共享知识与领域特定互补特征，并结合强化学习路由机制实现面向实例的自适应专家选择与组合。在 10 个基准数据集上相比最优方法跨域检测 F1 平均提升 5.32%、域内提升 1.39%。</p>
             <p class="pub-links"><a href="https://arxiv.org/abs/2511.01192" target="_blank" rel="noopener noreferrer">arXiv</a></p>
           </div>
         </article>
@@ -246,8 +275,9 @@
             <h4><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40485" target="_blank" rel="noopener noreferrer">MGT-Prism: Enhancing Domain Generalization for Machine-Generated Text Detection via Spectral Alignment</a></h4>
             <p class="pub-authors">Shengchao Liu, Xiaoming Liu, Chengzhengxu Li, Zhaohan Zhang, <strong class="me">Guoxin Ma</strong>, Yu Lan, Shuai Xiao</p>
             <ul class="kw"><li>MGT Detection</li><li>Frequency Domain</li><li>Spectral Alignment</li><li>Domain Generalization</li></ul>
-            <p class="pub-summary">Tackles cross-domain and cross-generator MGT detection from the frequency domain using Discrete Fourier Transform. Introduces low-frequency filtering to discard domain-sensitive style and topic shifts alongside spectral alignment and feature-alignment losses to align intra-class distributions. Outperforms prior SOTA across 11 benchmarks by +0.90% accuracy and +0.92% F1 on average.</p>
-            <p class="pub-links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40485" target="_blank" rel="noopener noreferrer">Paper (AAAI)</a><a href="https://arxiv.org/abs/2508.13768" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/lsc-1/MGT-Prism" target="_blank" rel="noopener noreferrer">Code</a></p>
+            <p class="pub-summary" data-en>Tackles cross-domain and cross-generator MGT detection from the frequency domain using Discrete Fourier Transform. Introduces low-frequency filtering to discard domain-sensitive style and topic shifts alongside spectral alignment and feature-alignment losses to align intra-class distributions. Outperforms prior SOTA across 11 benchmarks by +0.90% accuracy and +0.92% F1 on average.</p>
+            <p class="pub-summary" data-zh>从频域视角解决机器生成文本检测的跨域、跨生成器泛化难题。利用离散傅里叶变换分析文本表征频谱，设计低频滤波模块剔除对领域偏移敏感的风格与主题特征，并提出频域对齐模块与特征对齐损失缩小源域间差异。在 11 个基准数据集上准确率与 F1 较最优方法平均提升 0.90% 和 0.92%。</p>
+            <p class="pub-links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40485" target="_blank" rel="noopener noreferrer"><span data-en>Paper (AAAI)</span><span data-zh>论文 (AAAI)</span></a><a href="https://arxiv.org/abs/2508.13768" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/lsc-1/MGT-Prism" target="_blank" rel="noopener noreferrer"><span data-en>Code</span><span data-zh>代码</span></a></p>
           </div>
         </article>
       </section>
@@ -255,21 +285,21 @@
 
   <!-- ============================== education ============================== -->
   <section class="band" id="education" aria-labelledby="edu-title">
-    <header class="band-head"><h2 id="edu-title">Education</h2></header>
+    <header class="band-head"><h2 id="edu-title"><span data-en>Education</span><span data-zh>教育背景</span></h2></header>
     <div class="edu-grid">
       <article class="exp-row edu-card">
         <img class="exp-logo" src="assets/logos/xjtu.png" alt="Xi’an Jiaotong University">
         <div class="exp-body">
-          <header><h3>Xi’an Jiaotong University</h3><time>Sept. 2024 – Jun. 2027</time></header>
-          <p class="exp-role"><span>M.S. in Cyberspace Security · Project 985 / 211 / Double First-Class</span></p>
-          <p class="exp-role"><span>Advisor: <a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer">Prof. Xiaoming Liu</a></span></p>
+          <header><h3><span data-en>Xi’an Jiaotong University</span><span data-zh>西安交通大学</span></h3><time><span data-en>Sept. 2024 – Jun. 2027</span><span data-zh>2024.09 – 2027.06</span></time></header>
+          <p class="exp-role"><span data-en>M.S. in Cyberspace Security · Project 985 / 211 / Double First-Class</span><span data-zh>网络与信息安全 硕士 · 985 / 211 / 双一流</span></p>
+          <p class="exp-role"><span data-en>Advisor: <a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer">Prof. Xiaoming Liu</a></span><span data-zh>导师：<a href="https://gr.xjtu.edu.cn/xm.liu/" target="_blank" rel="noopener noreferrer">刘晓明 教授</a></span></p>
         </div>
       </article>
       <article class="exp-row edu-card">
         <img class="exp-logo" src="assets/logos/ncepu.png" alt="North China Electric Power University">
         <div class="exp-body">
-          <header><h3>North China Electric Power University</h3><time>Sept. 2020 – Jun. 2024</time></header>
-          <p class="exp-role"><span>B.Eng. in Software Engineering · Project 211 / Double First-Class</span></p>
+          <header><h3><span data-en>North China Electric Power University</span><span data-zh>华北电力大学</span></h3><time><span data-en>Sept. 2020 – Jun. 2024</span><span data-zh>2020.09 – 2024.06</span></time></header>
+          <p class="exp-role"><span data-en>B.Eng. in Software Engineering · Project 211 / Double First-Class</span><span data-zh>软件工程 本科 · 211 / 双一流</span></p>
         </div>
       </article>
     </div>
@@ -280,15 +310,16 @@
   <div class="frame foot-card" id="contact">
     <img class="foot-photo" src="assets/portrait.jpg" alt="Guoxin Ma">
     <div>
-      <p class="foot-name">Guoxin Ma</p>
-      <p class="foot-aff">Xi’an Jiaotong University · M.S. Student · Previously @ Tencent WeChat &amp; Baidu</p>
+      <p class="foot-name"><span data-en>Guoxin Ma</span><span data-zh>马国鑫</span></p>
+      <p class="foot-aff"><span data-en>Xi’an Jiaotong University · M.S. Student · Previously @ Tencent WeChat &amp; Baidu</span><span data-zh>西安交通大学 · 硕士研究生 · 曾实习于腾讯微信与百度</span></p>
       <nav class="profile-links foot-links" aria-label="Contact links">
-        <a href="mailto:guoxinma9@gmail.com"><svg class="profile-icon"><use href="#i-mail"/></svg><span>Email</span></a>
+        <a href="mailto:guoxinma9@gmail.com"><svg class="profile-icon"><use href="#i-mail"/></svg><span>guoxinma9@gmail.com</span></a>
         <a href="https://github.com/HeroMG" target="_blank" rel="noopener noreferrer"><svg class="profile-icon"><use href="#i-github"/></svg><span>GitHub</span></a>
-        <a href="https://scholar.google.com/citations?user=z1YyqtAAAAAJ" target="_blank" rel="noopener noreferrer"><img class="profile-icon" src="assets/logos/scholar.png" alt=""><span>Google Scholar</span></a>
+        <a href="https://scholar.google.com/citations?user=z1YyqtAAAAAJ" target="_blank" rel="noopener noreferrer"><img class="profile-icon" src="assets/logos/scholar.png" alt=""><span data-en>Google Scholar</span><span data-zh>谷歌学术</span></a>
       </nav>
-      <p class="foot-note">Feel free to say hello! <span aria-hidden="true">👋</span> If our research interests overlap—or if you have an exciting idea in generative retrieval, LLM compression, or recursive self-improvement—I would love to connect, exchange ideas, and explore collaborations together.</p>
-      <p class="foot-meta"><span>© 2026 Guoxin Ma</span><span>Last updated December 2026</span></p>
+      <p class="foot-note" data-en>Feel free to say hello! <span aria-hidden="true">👋</span> If our research interests overlap—or if you have an exciting idea in generative retrieval, LLM compression, or recursive self-improvement—I would love to connect, exchange ideas, and explore collaborations together.</p>
+      <p class="foot-note" data-zh>欢迎随时联系交流！<span aria-hidden="true">👋</span> 如果我们的研究方向有交集，或你在生成式检索、大模型压缩、递归自我改进等方向有有趣的想法，非常欢迎来信讨论、共同探索合作可能。</p>
+      <p class="foot-meta"><span><span data-en>© 2026 Guoxin Ma</span><span data-zh>© 2026 马国鑫</span></span><span><span data-en>Last updated December 2026</span><span data-zh>最后更新：2026 年 12 月</span></span></p>
     </div>
   </div>
 </footer>
