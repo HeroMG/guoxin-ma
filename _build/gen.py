@@ -1,4 +1,4 @@
-import sys, html
+import sys, html, os, hashlib
 
 out = sys.argv[1]
 ME = '<strong class="me">Guoxin Ma</strong>'
@@ -252,6 +252,16 @@ for area_en, area_zh, sub_en, sub_zh, items in PUBS:
         <header class="pub-area"><h3>{bi(area_en, area_zh)}</h3><span class="pub-sub">{bi(sub_en, sub_zh)}</span></header>{''.join(pub_row(p) for p in items)}
       </section>'''
 
+def asset_ver(out_dir, rel):
+    path = os.path.join(out_dir, rel)
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()[:8]
+
+
+out_dir = os.path.dirname(os.path.abspath(out))
 tpl = open(sys.argv[2], encoding='utf-8').read()
-open(out, 'w', encoding='utf-8').write(tpl.replace('<!--PUBS-->', pubs_html))
+rendered = tpl.replace('<!--PUBS-->', pubs_html)
+rendered = rendered.replace('href="site.css"', f'href="site.css?v={asset_ver(out_dir, "site.css")}"')
+rendered = rendered.replace('src="site.js"', f'src="site.js?v={asset_ver(out_dir, "site.js")}"')
+open(out, 'w', encoding='utf-8').write(rendered)
 print('written', out, len(pubs_html))
