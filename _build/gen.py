@@ -110,7 +110,7 @@ PUBS = [
                 title="CCoR: Reasoning-Aware Context Compression via Submodular Information Gain",
                 url="https://openreview.net/forum?id=1yd42Deiyw",
                 hl=[],
-                au="Chengzhengxu Li*, ME*, Ruishan Guo, Xingyilang Yin, Xian Guo, Ming Xia",
+                au="Chengzhengxu Li*, ME*, Ruishan Guo, Xingyilang Yin, Ming Xia",
                 kw=["Reasoning-Aware Compression", "Submodular Information Gain", "Hybrid Context", "RL Post-Training"],
                 kw_hl=[],
                 sm="Preserves multi-step reasoning evidence under aggressive long-context compression. Selects critical chunks via submodular information gain jointly modeling reasoning sufficiency and necessity, and combines hybrid context compression with reinforcement learning to optimize post-compression generation. Achieves +9.23% average F1 over SOTA at 8× compression on NaturalQA, 2WikiMQA, and HotpotQA.",
