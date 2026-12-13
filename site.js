@@ -25,6 +25,9 @@
     root.dataset.lang = next;
     root.lang = next === 'zh' ? 'zh-CN' : 'en';
     document.title = TITLES[next];
+    document.querySelector('.brand').setAttribute('aria-label', next === 'zh' ? '马国鑫 · 首页' : 'Guoxin Ma · Home');
+    toggle.setAttribute('aria-label', next === 'zh' ? '切换深色模式' : 'Toggle dark mode');
+    document.querySelector('.pub-tabs').setAttribute('aria-label', next === 'zh' ? '筛选论文' : 'Filter papers');
     if (persist) {
       try { localStorage.setItem('lang', next); } catch (e) {}
     }
@@ -54,15 +57,20 @@
     tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.filter === mode)));
   };
   tabs.forEach((tab) => tab.addEventListener('click', () => applyFilter(tab.dataset.filter)));
-  if (tabs.length) {
-    applyFilter('all');
-    document.querySelectorAll('.research-links a[href^="#paper-"]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target && target.hidden) applyFilter('all');
-      });
-    });
-  }
+  const revealPaper = (hash) => {
+    const target = rows.find(row => '#' + row.id === hash);
+    if (target?.hidden) {
+      applyFilter('all');
+      target.scrollIntoView();
+    }
+  };
+  applyFilter('all');
+  revealPaper(location.hash);
+  window.addEventListener('hashchange', () => revealPaper(location.hash));
+  document.querySelector('[data-show-all]').addEventListener('click', () => applyFilter('all'));
+  document.querySelectorAll('.research-links a').forEach(link => {
+    link.addEventListener('click', () => revealPaper(link.hash));
+  });
 
   // ---- dialogs: WeChat QR and figure lightbox ----
   const closeOnBackdrop = (dialog) => {
@@ -102,9 +110,13 @@
       const y = window.scrollY + 140;
       let current = sections[0];
       sections.forEach((s) => { if (s.offsetTop <= y) current = s; });
+      if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1];
+      }
       navLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === current.id)));
     };
     window.addEventListener('scroll', setCurrent, { passive: true });
+    new ResizeObserver(setCurrent).observe(document.body);
     setCurrent();
   }
 

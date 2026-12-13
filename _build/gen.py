@@ -12,14 +12,6 @@ def authors(s):
     return s.replace('ME', ME)
 
 
-def kws(lst):
-    return ''.join(f'<li>{html.escape(k)}</li>' for k in lst)
-
-
-def kwhl(lst):
-    return ''.join(f'<li class="kw-hl">{html.escape(k)}</li>' for k in lst)
-
-
 EXT = ' target="_blank" rel="noopener noreferrer"'
 
 VENUE_ZH = {
@@ -58,8 +50,8 @@ PUBS = [
     (
         "Generative Retrieval &amp; Recommendation",
         "生成式检索与推荐",
-        "semantic IDs, train-inference alignment, RL post-training",
-        "语义 ID、训推对齐、强化学习后训练",
+        "Behavior-aware semantic IDs, long-ID compression, RL preference alignment",
+        "行为感知语义 ID · 长序列压缩 · 强化学习偏好对齐",
         [
             dict(
                 id="wegr",
@@ -71,10 +63,8 @@ PUBS = [
                 url="https://arxiv.org/abs/2610.16979",
                 hl=["Deployed in WeChat Search"],
                 au="Jiajun Han*, ME*, Felix*, Liangsheng Xu, Ruiqi Yu, Yingdi Guo, Zongbing Wang, Xinhua Ye, Chenyan Hua, Xin Xie, Pengcheng Yang, Haijun Wu",
-                kw=["Generative Retrieval", "Semantic ID", "CoCo-VAE", "RL Post-Training (DHPO)"],
-                kw_hl=[],
-                sm="Addresses collaborative signal loss, codebook collapse, and sparse RL rewards in industrial generative retrieval. Introduces CoCo-VAE to fuse Q2I/I2I collaborative signals with codebook refresh and complementary regularization, alongside DHPO for coarse-to-fine preference optimization across SID hierarchies without an external reward model. Deployed in WeChat Search, achieving +2.54% orders, +1.51% CTR, −25.5% CPU, and −26.1% GPU overhead.",
-                sm_zh="针对工业搜索场景中生成式召回面临的协同信息丢失、码本坍塌与强化学习奖励稀疏问题，提出 WeGR 统一生成式检索框架。设计 CoCo-VAE 行为感知语义量化方法融合 Q2I/I2I 协同信号，结合码本刷新与互补正则化提升 SID 表征质量，并提出 DHPO 动态视野策略优化算法基于 SID 层次结构实现由粗到细的偏好学习。方案已落地微信搜索业务，线上实现订单量 +2.54%、CTR +1.51%，同时降低 25.5% CPU 和 26.1% GPU 资源开销。",
+                brief="End-to-end generative retrieval unifying behavior-aware quantization (CoCo-VAE) and hierarchical RL alignment (DHPO); deployed in WeChat Search with +2.54% orders, +1.51% CTR, and −25.5% CPU / −26.1% GPU.",
+                brief_zh="融合行为感知量化（CoCo-VAE）与层次化强化学习偏好对齐（DHPO）的端到端生成式检索框架；已落地微信搜索，线上订单量 +2.54%、CTR +1.51%，CPU/GPU 开销降低 25.5%/26.1%。",
                 ln=[("arXiv", "https://arxiv.org/abs/2610.16979")],
             ),
             dict(
@@ -87,10 +77,8 @@ PUBS = [
                 url="https://arxiv.org/abs/2602.13573",
                 hl=[],
                 au="Ming Xia*, ME*, Zhiqin Zhou*, Dongmin Huang",
-                kw=["Generative Recommendation", "Long Semantic ID", "OPQ", "Attentive Token Merger"],
-                kw_hl=[],
-                sm="Breaks the granularity–efficiency dilemma between expressive long semantic IDs and fast short-ID decoding. Builds long semantic IDs via OPQ, uses an Attentive Token Merger to compress them into compact latent tokens, and adds an Intent Token with dual-granularity supervision. Improves average NDCG@10 by +14.40% across 6 Amazon datasets, +44.48% Recall@10 over short-ID baselines at matched compute, and ~2.2× inference speedup.",
-                sm_zh="针对生成式推荐中长语义 ID 语义丰富但计算开销高、短语义 ID 推理高效但语义受限的矛盾，提出 ACERec 框架。基于 OPQ 构建长语义 ID 并设计 Attentive Token Merger 自适应压缩为紧凑隐表示，同时引入 Intent Token 与双粒度监督强化用户意图建模与语义对齐。在 6 个 Amazon 数据集上平均提升 14.40% NDCG@10，同算力下较短 ID 基线提升 44.48% Recall@10，并实现约 2.2× 推理加速。",
+                brief="Decouples expressive long semantic IDs from compact sequence decoding via an Attentive Token Merger and Intent Token, lifting NDCG@10 by +12.92% and Recall@10 by +7.49% across 9 benchmarks.",
+                brief_zh="通过 Attentive Token Merger 与 Intent Token 将长语义 ID 压缩为紧凑序列表示，打破粒度–效率权衡，在 9 个基准上 NDCG@10 与 Recall@10 平均相对提升 12.92% 和 7.49%。",
                 ln=[("arXiv", "https://arxiv.org/abs/2602.13573")],
             ),
         ],
@@ -98,8 +86,8 @@ PUBS = [
     (
         "Context &amp; Reasoning Compression",
         "上下文与推理压缩",
-        "long-context compression, scaling laws, CoT efficiency",
-        "长上下文压缩、缩放定律、思维链高效推理",
+        "Reasoning-aware compression, thinking traces, CoT efficiency, scaling laws",
+        "推理感知压缩 · 思维轨迹复用 · 思维链高效化 · 保真缩放规律",
         [
             dict(
                 id="ccor",
@@ -111,10 +99,8 @@ PUBS = [
                 url="https://openreview.net/forum?id=1yd42Deiyw",
                 hl=[],
                 au="Chengzhengxu Li*, ME*, Ruishan Guo, Xingyilang Yin, Ming Xia",
-                kw=["Reasoning-Aware Compression", "Submodular Information Gain", "Hybrid Context", "RL Post-Training"],
-                kw_hl=[],
-                sm="Preserves multi-step reasoning evidence under aggressive long-context compression. Selects critical chunks via submodular information gain jointly modeling reasoning sufficiency and necessity, and combines hybrid context compression with reinforcement learning to optimize post-compression generation. Achieves +9.23% average F1 over SOTA at 8× compression on NaturalQA, 2WikiMQA, and HotpotQA.",
-                sm_zh="针对大语言模型长上下文场景中的计算开销与推理证据丢失问题，提出 CCoR 推理感知上下文压缩框架。设计基于子模信息增益的 Chunk 选择机制，联合建模推理充分性与必要性以保留关键推理证据，并结合混合上下文压缩策略与强化学习优化压缩后生成能力。在 NaturalQA、2WikiMQA 和 HotpotQA 上，8× 压缩条件下相比 SOTA 平均 F1 提升 9.23%。",
+                brief="Reasoning-aware context compression via submodular information gain and RL-refined hybrid memory, improving average F1 by +9.23% over SOTA at 8× compression on Llama-3.1-8B-Instruct.",
+                brief_zh="基于子模信息增益筛选关键多跳证据并结合强化学习优化混合压缩表示，在 Llama-3.1-8B-Instruct 与 8× 压缩比下较 SOTA 平均 F1 提升 9.23%。",
                 ln=[("OpenReview", "https://openreview.net/forum?id=1yd42Deiyw")],
             ),
             dict(
@@ -127,10 +113,8 @@ PUBS = [
                 url="https://arxiv.org/abs/2605.28713",
                 hl=[],
                 au="ME, Yibing Liu, Chengzhengxu Li, Yu Liang, Yan Wang, Yueyang Zhang, Kecheng Chen, Zhaohan Zhang, Zhiyuan Sun, Daiting Shi",
-                kw=["Long-Context LLM", "Context Compression", "Reasoning Models", "RL Optimization"],
-                kw_hl=[],
-                sm="Proposes Thinking as Compression (TaC), revealing that reasoning models can natively condense long inputs into reusable compressed thinking traces without auxiliary compression modules. Using multi-dimensional reward-driven optimization (TaC-C), lifts average F1 by +17.4%–23.4% and EM by +15.7%–21.7% at 4× and 8× compression on Qwen3-8B and LLaMA-3.1-8B-Instruct while lowering latency and generalizing across downstream models.",
-                sm_zh="从模型自身推理能力视角提出 Thinking as Compression (TaC) 范式，揭示推理模型无需额外压缩模块即可原生压缩长上下文。进一步通过多维度奖励驱动优化（TaC-C）将思维轨迹转化为可复用压缩上下文，在 Qwen3-8B 与 LLaMA-3.1-8B-Instruct 的 4×/8× 压缩条件下平均 F1 提升 17.4%–23.4%、EM 提升 15.7%–21.7%，显著降低推理延迟并展现跨下游模型泛化能力。",
+                brief="Turns reasoning LLMs into intrinsic context compressors via reward-controlled thinking traces (TaC-C), outperforming baselines by +17.4%/+23.4% F1 and +15.7%/+21.7% EM at 4×/8× compression.",
+                brief_zh="提出 Thinking as Compression 范式，利用奖励优化的思维轨迹直接替代长原文（TaC-C），在 4×/8× 压缩下分别超最强基线 +17.4%/+23.4% F1 与 +15.7%/+21.7% EM。",
                 ln=[("arXiv", "https://arxiv.org/abs/2605.28713")],
             ),
             dict(
@@ -143,10 +127,8 @@ PUBS = [
                 url="https://arxiv.org/abs/2602.09789",
                 hl=["CCF-A"],
                 au="Ruishan Guo*, Yibing Liu*, ME, Yan Wang, Yueyang Zhang, Long Xia, Kecheng Chen, Zhiyuan Sun, Daiting Shi",
-                kw=["Long-Context LLM", "Context Compression", "Scaling Laws", "Diagnostic Benchmark"],
-                kw_hl=[],
-                sm="Systematically studies compressor scaling versus information faithfulness and uncovers the Size-Fidelity Paradox: larger compressors achieve lower training loss and higher surface reconstruction scores yet lose factual fidelity. Introduces diagnostic evaluations locating knowledge overwriting and semantic drift as core distortion modes, alongside the CoFiBench benchmark.",
-                sm_zh="围绕大语言模型上下文压缩任务系统研究模型规模与信息保真的关系，提出并验证 Size-Fidelity Paradox：更大压缩器虽可取得更低训练损失与更高表面重建指标，但在事实忠实性与细粒度语义上更易失真。构建诊断评测与 CoFiBench 基准，定位 knowledge overwriting 与 semantic drift 两类核心失真模式。",
+                brief="Uncovers the Size-Fidelity Paradox across 27 compressor setups: larger compressors reduce reconstruction loss yet worsen factual faithfulness due to knowledge overwriting and semantic drift (releases CoFiBench).",
+                brief_zh="基于 27 组压缩配置揭示规模–保真悖论：更大压缩器虽降低重建损失，却因知识覆盖与语义偏移加剧事实失真，并开源诊断基准 CoFiBench。",
                 ln=[
                     ("arXiv", "https://arxiv.org/abs/2602.09789"),
                     ("Project page", "https://rshnnn.github.io/When-Less-Is-More/"),
@@ -164,10 +146,8 @@ PUBS = [
                 url="https://aclanthology.org/2026.acl-long.1810/",
                 hl=["CCF-A"],
                 au="Chengzhengxu Li, Xiaoming Liu, Zhaohan Zhang, Shengchao Liu, ME, Yu Lan, Cong Wang, Chao Shen",
-                kw=["CoT Compression", "Post-Reasoning", "Latent Reasoning", "LLM Efficiency"],
-                kw_hl=[],
-                sm="Proposes Upfront Chain-of-Thought (UCoT), a small-compressor / large-executor workflow that distills reasoning paths into dense continuous upfront-thinking embeddings and trains the executor with semantic alignment loss and reward optimization. On Qwen2.5-7B with GSM8K, cuts reasoning token usage by 50% while beating TokenSkip by +3.08% accuracy, generalizing strongly to HumanEval.",
-                sm_zh="针对长思维链推理的高计算成本与延迟问题，提出 Upfront Chain-of-Thought (UCoT) 小模型压缩器-大模型执行器协同框架：先将完整推理路径蒸馏为密集连续前置思维嵌入，再引入语义对齐损失与奖励机制训练执行器。在 Qwen2.5-7B 与 GSM8K 上减少 50% 推理 Token 消耗的同时，准确率超过 TokenSkip 3.08%，并在 HumanEval 上展现优异泛化。",
+                brief="Introduces post-reasoning CoT compression via upfront soft tokens from a lightweight compressor, cutting GSM8K token usage by 50% on Qwen2.5-7B-Instruct while beating SOTA by +3.08% accuracy.",
+                brief_zh="提出前置软 Token“后推理”思维链压缩框架，在 Qwen2.5-7B-Instruct 与 GSM8K 上将推理 Token 消耗减半，同时准确率超越此前最优方法 3.08%。",
                 ln=[
                     ("Paper (ACL)", "https://aclanthology.org/2026.acl-long.1810/"),
                     ("arXiv", "https://arxiv.org/abs/2510.08647"),
@@ -179,8 +159,8 @@ PUBS = [
     (
         "Machine-Generated Text Detection",
         "机器生成文本检测",
-        "domain generalization, disentangled MoE, spectral alignment",
-        "跨域泛化、解耦专家路由、频域对齐",
+        "Domain generalization, disentangled MoE routing, spectral alignment",
+        "跨域泛化 · 解耦专家路由 · 频域谱对齐",
         [
             dict(
                 id="deer",
@@ -192,10 +172,8 @@ PUBS = [
                 url="https://arxiv.org/abs/2511.01192",
                 hl=[],
                 au="ME, Xiaoming Liu, Hongyang Chen, Chengzhengxu Li, Zhaohan Zhang, Shengchao Liu, Yu Lan, Cong Wang, Chao Shen",
-                kw=["MGT Detection", "Disentangled MoE", "RL Routing", "Domain Generalization"],
-                kw_hl=[],
-                sm="Mitigates severe cross-domain degradation in LLM-generated text detection under distribution shift. Combines a Disentangled Mixture-of-Experts architecture—separating shared cross-domain representations from domain-specific complementary cues—with an RL router for instance-adaptive expert selection. Across 10 benchmarks, improves cross-domain F1 by +5.32% and in-domain F1 by +1.39% over SOTA.",
-                sm_zh="针对机器生成文本检测在跨域分布偏移下的性能退化问题，提出 DEER 框架。设计解耦混合专家（DMoE）架构分别建模跨域共享知识与领域特定互补特征，并结合强化学习路由机制实现面向实例的自适应专家选择与组合。在 10 个基准数据集上相比最优方法跨域检测 F1 平均提升 5.32%、域内提升 1.39%。",
+                brief="Decouples domain-invariant and domain-local experts with an instance-adaptive RL router for generalizable MGT detection, gaining +2.92% OOD F1 (+2.26% Acc) and +1.28% ID F1 (+1.35% Acc).",
+                brief_zh="结合解耦混合专家与强化学习实例自适应路由应对跨域偏移，在未见跨域与域内 MGT 检测基准上分别取得 +2.92%/+1.28% F1 与 +2.26%/+1.35% 准确率提升。",
                 ln=[("arXiv", "https://arxiv.org/abs/2511.01192")],
             ),
             dict(
@@ -208,10 +186,8 @@ PUBS = [
                 url="https://ojs.aaai.org/index.php/AAAI/article/view/40485",
                 hl=["CCF-A"],
                 au="Shengchao Liu, Xiaoming Liu, Chengzhengxu Li, Zhaohan Zhang, ME, Yu Lan, Shuai Xiao",
-                kw=["MGT Detection", "Frequency Domain", "Spectral Alignment", "Domain Generalization"],
-                kw_hl=[],
-                sm="Tackles cross-domain and cross-generator MGT detection from the frequency domain using Discrete Fourier Transform. Introduces low-frequency filtering to discard domain-sensitive style and topic shifts alongside spectral alignment and feature-alignment losses to align intra-class distributions. Outperforms prior SOTA across 11 benchmarks by +0.90% accuracy and +0.92% F1 on average.",
-                sm_zh="从频域视角解决机器生成文本检测的跨域、跨生成器泛化难题。利用离散傅里叶变换分析文本表征频谱，设计低频滤波模块剔除对领域偏移敏感的风格与主题特征，并提出频域对齐模块与特征对齐损失缩小源域间差异。在 11 个基准数据集上准确率与 F1 较最优方法平均提升 0.90% 和 0.92%。",
+                brief="Approaches cross-domain MGT detection in the frequency domain via low-frequency filtering and dynamic spectral alignment, improving accuracy by +0.90% and F1 by +0.92% across 11 benchmarks.",
+                brief_zh="从频域视角通过低频滤波与动态频谱对齐剥离主题偏移，在 3 种跨域泛化设置、共 11 个基准数据集上平均提升 0.90% 准确率与 0.92% F1。",
                 ln=[
                     ("Paper (AAAI)", "https://ojs.aaai.org/index.php/AAAI/article/view/40485"),
                     ("arXiv", "https://arxiv.org/abs/2508.13768"),
@@ -225,7 +201,11 @@ PUBS = [
 
 def pub_row(p):
     hl = ''.join(f'<span class="tag tag-hl">{bi(h, HL_ZH.get(h, h))}</span>' for h in p['hl'])
-    cls = 'tag-first' if p['first'] else 'tag-co'
+    cls = 'tag-submitted' if p['venue'].endswith(' submission') else 'tag-published'
+    role = ''
+    if p['first']:
+        label = bi('Co-first author', '共同一作') if 'ME*' in p['au'] else bi('First author', '第一作者')
+        role = f'<span class="tag tag-role">{label}</span>'
     first = ' data-first="1"' if p['first'] else ''
     venue = bi(html.escape(p['venue']), html.escape(VENUE_ZH.get(p['venue'], p['venue'])))
     return f'''
@@ -234,12 +214,10 @@ def pub_row(p):
             <img src="assets/papers/{p['fig']}" alt="{html.escape(p['figalt'])}" loading="lazy">
           </button>
           <div class="pub-body">
-            <p class="pub-tags"><span class="tag {cls}">{venue}</span>{hl}</p>
+            <p class="pub-tags"><span class="tag {cls}">{venue}</span>{role}{hl}</p>
             <h4><a href="{p['url']}" target="_blank" rel="noopener noreferrer">{p['title']}</a></h4>
             <p class="pub-authors">{authors(p['au'])}</p>
-            <ul class="kw">{kwhl(p.get('kw_hl', []))}{kws(p['kw'])}</ul>
-            <p class="pub-summary" data-en>{html.escape(p['sm'])}</p>
-            <p class="pub-summary" data-zh>{html.escape(p['sm_zh'])}</p>
+            <p class="pub-summary"><strong>TL;DR</strong> {bi(html.escape(p['brief']), html.escape(p['brief_zh']))}</p>
             <p class="pub-links">{links(p['ln'])}</p>
           </div>
         </article>'''
@@ -252,6 +230,7 @@ for area_en, area_zh, sub_en, sub_zh, items in PUBS:
         <header class="pub-area"><h3>{bi(area_en, area_zh)}</h3><span class="pub-sub">{bi(sub_en, sub_zh)}</span></header>{''.join(pub_row(p) for p in items)}
       </section>'''
 
+
 def asset_ver(out_dir, rel):
     path = os.path.join(out_dir, rel)
     with open(path, 'rb') as f:
@@ -260,6 +239,10 @@ def asset_ver(out_dir, rel):
 
 out_dir = os.path.dirname(os.path.abspath(out))
 tpl = open(sys.argv[2], encoding='utf-8').read()
+papers = [p for *_, items in PUBS for p in items]
+for mode in ('all', 'first'):
+    count = sum(mode == 'all' or p[mode] for p in papers)
+    tpl = tpl.replace('{{' + mode + '}}', str(count))
 rendered = tpl.replace('<!--PUBS-->', pubs_html)
 rendered = rendered.replace('href="site.css"', f'href="site.css?v={asset_ver(out_dir, "site.css")}"')
 rendered = rendered.replace('src="site.js"', f'src="site.js?v={asset_ver(out_dir, "site.js")}"')
