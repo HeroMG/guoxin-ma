@@ -92,13 +92,13 @@ PUBS = [
             dict(
                 id="ccor",
                 first=True,
-                venue="ICLR 2027 submission",
+                venue="ICLR 2027",
                 fig="ccor.png",
                 figalt="CCoR framework: reasoning-aware chunk selection and adaptive hybrid compression",
                 title="CCoR: Reasoning-Aware Context Compression via Submodular Information Gain",
                 url="https://openreview.net/forum?id=1yd42Deiyw",
-                hl=[],
-                au="Chengzhengxu Li*, ME*, Ruishan Guo, Xingyilang Yin, Ming Xia",
+                hl=["CCF-A"],
+                au="Chengzhengxu Li*, ME*†, Ruishan Guo, Xingyilang Yin, Ming Xia",
                 brief="Reasoning-aware context compression via submodular information gain and RL-refined hybrid memory, improving average F1 by +9.23% over SOTA at 8× compression on Llama-3.1-8B-Instruct.",
                 brief_zh="基于子模信息增益筛选关键多跳证据并结合强化学习优化混合压缩表示，在 Llama-3.1-8B-Instruct 与 8× 压缩比下较 SOTA 平均 F1 提升 9.23%。",
                 ln=[("OpenReview", "https://openreview.net/forum?id=1yd42Deiyw")],
@@ -204,7 +204,12 @@ def pub_row(p):
     cls = 'tag-submitted' if p['venue'].endswith(' submission') else 'tag-published'
     role = ''
     if p['first']:
-        label = bi('Co-first author', '共同一作') if 'ME*' in p['au'] else bi('First author', '第一作者')
+        if 'ME*†' in p['au']:
+            label = bi('Co-first &amp; Corresponding', '共同一作 · 通讯作者')
+        elif 'ME*' in p['au']:
+            label = bi('Co-first author', '共同一作')
+        else:
+            label = bi('First author', '第一作者')
         role = f'<span class="tag tag-role">{label}</span>'
     first = ' data-first="1"' if p['first'] else ''
     venue = bi(html.escape(p['venue']), html.escape(VENUE_ZH.get(p['venue'], p['venue'])))
