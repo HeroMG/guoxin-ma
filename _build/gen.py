@@ -17,7 +17,7 @@ EXT = ' target="_blank" rel="noopener noreferrer"'
 VENUE_ZH = {
     "WWW 2027 submission": "WWW 2027 在投",
     "DASFAA 2027 submission": "DASFAA 2027 在投",
-    "ICLR 2027 submission": "ICLR 2027 在投",
+    "ACL 2027 submission": "ACL 2027 在投",
     "ARR Oct submission": "ARR Oct 在投",
 }
 
@@ -106,7 +106,7 @@ PUBS = [
             dict(
                 id="tac",
                 first=True,
-                venue="ICLR 2027 submission",
+                venue="ACL 2027 submission",
                 fig="tac.png",
                 figalt="TaC-C framework: Thinking as Compression with reward-driven budget control",
                 title="Thinking as Compression: Your Reasoning Model is Secretly a Context Compressor",
