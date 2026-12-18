@@ -18,7 +18,7 @@ VENUE_ZH = {
     "WWW 2027 submission": "WWW 2027 在投",
     "DASFAA 2027 submission": "DASFAA 2027 在投",
     "ACL 2027 submission": "ACL 2027 在投",
-    "ARR Oct submission": "ARR Oct 在投",
+    "NAACL 2027 submission": "NAACL 2027 在投",
 }
 
 HL_ZH = {
@@ -165,12 +165,12 @@ PUBS = [
             dict(
                 id="deer",
                 first=True,
-                venue="ARR Oct submission",
+                venue="NAACL 2027 submission",
                 fig="deer.png",
                 figalt="DEER framework: Disentangled Mixture of Experts with RL instance-adaptive routing",
                 title="DEER: Disentangled Mixture of Experts with Instance-Adaptive Routing for Generalizable Machine-Generated Text Detection",
                 url="https://arxiv.org/abs/2511.01192",
-                hl=[],
+                hl=["Meta 3.5"],
                 au="ME, Xiaoming Liu, Hongyang Chen, Chengzhengxu Li, Zhaohan Zhang, Shengchao Liu, Yu Lan, Cong Wang, Chao Shen",
                 brief="Decouples domain-invariant and domain-local experts with an instance-adaptive RL router for generalizable MGT detection, gaining +2.92% OOD F1 (+2.26% Acc) and +1.28% ID F1 (+1.35% Acc).",
                 brief_zh="结合解耦混合专家与强化学习实例自适应路由应对跨域偏移，在未见跨域与域内 MGT 检测基准上分别取得 +2.92%/+1.28% F1 与 +2.26%/+1.35% 准确率提升。",
